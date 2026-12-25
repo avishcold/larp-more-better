@@ -1,0 +1,25 @@
+name: Build LMB for G5 KF (Alder Lake)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      RUSTFLAGS: "-C target-cpu=alderlake -C lto=fat -C codegen-units=1"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build Engine Release Binary
+        run: cargo build --release -p larp
+
+      - name: Upload Compiled larp.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: larp-g5kf-alderlake
+          path: target/release/larp.exe
