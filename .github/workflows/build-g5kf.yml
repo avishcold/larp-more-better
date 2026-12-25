@@ -10,6 +10,7 @@ jobs:
       RUSTFLAGS: "-C target-cpu=alderlake"
       CARGO_PROFILE_RELEASE_LTO: "fat"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
+      CFLAGS: "-I${{ github.workspace }}/third-party/opus-1.5.2/celt -I${{ github.workspace }}/third-party/opus-1.5.2/silk -I${{ github.workspace }}/third-party/opus-1.5.2/silk/float -I${{ github.workspace }}/third-party/opus-1.5.2/include"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
