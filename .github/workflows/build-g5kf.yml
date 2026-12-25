@@ -7,7 +7,9 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      RUSTFLAGS: "-C target-cpu=alderlake -C lto=fat -C codegen-units=1"
+      RUSTFLAGS: "-C target-cpu=alderlake"
+      CARGO_PROFILE_RELEASE_LTO: "fat"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "1"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
